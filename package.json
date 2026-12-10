@@ -1,0 +1,80 @@
+{
+  "name": "inkread",
+  "productName": "InkRead",
+  "version": "1.0.0",
+  "description": "InkRead — 基于 DeepSeek 的小说选词翻译阅读器",
+  "main": "main.js",
+  "author": "InkRead",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "test": "node --test test/*.test.js",
+    "icon": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/make-icon.ps1 && node scripts/make-ico.js",
+    "build": "electron-builder --win",
+    "build:dir": "electron-builder --win dir",
+    "screenshot": "electron . --screenshot"
+  },
+  "dependencies": {
+    "iconv-lite": "^0.7.0",
+    "jschardet": "^3.1.4",
+    "jszip": "^3.10.1",
+    "mammoth": "^1.13.1",
+    "pdf-parse": "1.1.1",
+    "sanitize-html": "^2.18.2"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.inkread.app",
+    "productName": "InkRead",
+    "copyright": "Copyright © 2026 InkRead",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "build/icon.png",
+      "!**/*.map",
+      "!**/node_modules/pdf-parse/test/**"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "InkRead-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "InkRead",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico"
+    },
+    "portable": {
+      "artifactName": "InkRead-Portable-${version}.${ext}"
+    }
+  }
+}

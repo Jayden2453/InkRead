@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-src 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InkRead</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m15.5 15.5 4.3 4.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h7M15 7h5M4 17h5M13 17h7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="13" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="11" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.2C9.8 4.7 7 4.4 4.5 5.3v13c2.5-.9 5.3-.6 7.5.9 2.2-1.5 5-1.8 7.5-.9v-13c-2.5-.9-5.3-.6-7.5.9Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 6.2v13" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7.5h14M9.5 7.5v-2h5v2M7.2 7.5l.8 11.5h8l.8-11.5M10.5 11v5M13.5 11v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="10" height="10" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M15.5 8.5V6.7a2.2 2.2 0 0 0-2.2-2.2H6.7a2.2 2.2 0 0 0-2.2 2.2v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-speak" viewBox="0 0 24 24"><path d="M5 10h3l3.6-3.1v10.2L8 14H5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M15.4 9.2a4 4 0 0 1 0 5.6M18 6.8a7.6 7.6 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 4.8 2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 10l5-.7L12 4.8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M13.5 5.5H19v5.5M19 5.5 11.5 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.5 14.5v4A1.5 1.5 0 0 1 16 20H5.5A1.5 1.5 0 0 1 4 18.5V8a1.5 1.5 0 0 1 1.5-1.5h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M4 8.2A1.7 1.7 0 0 1 5.7 6.5h3.8l2 2.1h6.8A1.7 1.7 0 0 1 20 10.3v6.9a1.7 1.7 0 0 1-1.7 1.7H5.7A1.7 1.7 0 0 1 4 17.2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11.6 12H20M17 12v3M20 12v2.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.4A8 8 0 0 1 9.6 4.5a8 8 0 1 0 9.9 9.9Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6 18 18M18 6l-1.4 1.4M7.4 16.6 6 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4.5v10.6M8.2 11.5l3.8 3.8 3.8-3.8M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-min" viewBox="0 0 12 12"><path d="M2.5 6h7" fill="none" stroke="currentColor" stroke-width="1.1"/></symbol>
+    <symbol id="i-max" viewBox="0 0 12 12"><rect x="2.8" y="2.8" width="6.4" height="6.4" rx="0.6" fill="none" stroke="currentColor" stroke-width="1"/></symbol>
+    <symbol id="i-restore" viewBox="0 0 12 12"><rect x="2.4" y="4.1" width="5.5" height="5.5" rx="0.6" fill="none" stroke="currentColor" stroke-width="1"/><path d="M4.4 4V2.4h5.2V7.6H8.2" fill="none" stroke="currentColor" stroke-width="1"/></symbol>
+    <symbol id="i-window-close" viewBox="0 0 12 12"><path d="m3 3 6 6M9 3 3 9" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.8c.5 4.3 2.3 6.1 6.6 6.6-4.3.5-6.1 2.3-6.6 6.6-.5-4.3-2.3-6.1-6.6-6.6 4.3-.5 6.1-2.3 6.6-6.6Z" fill="currentColor"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 4.5h11v15L12 16.2l-5.5 3.3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pages" viewBox="0 0 24 24"><path d="M8 5.5h6.5L18 8.8v9.7H8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M14.2 5.6v3.4H18M10.5 11h5M10.5 14h5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-scroll" viewBox="0 0 24 24"><rect x="8" y="3.5" width="8" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7v3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="10" r="1.4" fill="currentColor"/><path d="m5.2 17 4.6-4.6 3.4 3.4 2.4-2.4 3.2 3.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M5 11a7 7 0 1 1 2 5M5 5v6h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-logo" viewBox="0 0 24 24"><path d="M11 6.6C9.1 5.4 6.8 5.1 4 5.4v13c2.8-.3 5.1 0 7 1.2V6.6Z" fill="currentColor"/><path d="M13 6.6c1.9-1.2 4.2-1.5 7-1.2v13c-2.8-.3-5.1 0-7 1.2V6.6Z" fill="currentColor"/></symbol>
+  </svg>
+
+  <div class="app">
+    <header class="titlebar" id="titlebar">
+      <div class="titlebar-brand">
+        <span class="mini-seal"><svg><use href="#i-logo"/></svg></span>
+        <span class="titlebar-name">InkRead</span>
+      </div>
+      <div class="titlebar-drag"></div>
+      <div class="window-controls">
+        <button class="win-btn" id="winMin" title="最小化" aria-label="最小化"><svg><use href="#i-min"/></svg></button>
+        <button class="win-btn" id="winMax" title="最大化" aria-label="最大化"><svg><use href="#i-max"/></svg></button>
+        <button class="win-btn win-close" id="winClose" title="关闭" aria-label="关闭"><svg><use href="#i-window-close"/></svg></button>
+      </div>
+    </header>
+
+    <div class="shell" id="shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brand-seal"><svg><use href="#i-logo"/></svg></div>
+          <div class="brand-text">
+            <div class="brand-title">InkRead</div>
+            <div class="brand-sub">AI READING · DEEPSEEK</div>
+          </div>
+        </div>
+
+        <button class="import-btn" id="importBtn">
+          <svg><use href="#i-plus"/></svg>
+          <span>导入书籍</span>
+        </button>
+
+        <div class="library-head">
+          <span>我的书架</span>
+          <span class="library-count" id="bookCount">0</span>
+        </div>
+
+        <label class="search-box">
+          <svg><use href="#i-search"/></svg>
+          <input id="searchInput" type="search" placeholder="搜索书名…" autocomplete="off">
+        </label>
+
+        <div class="book-list" id="bookList"></div>
+
+        <div class="library-empty" id="libraryEmpty">
+          <svg><use href="#i-book"/></svg>
+          <p>书架还是空的</p>
+          <span>导入一本小说，开始阅读</span>
+        </div>
+
+        <div class="sidebar-foot">
+          <button class="side-link" id="vocabBtn">
+            <svg><use href="#i-bookmark"/></svg>
+            <span>生词本</span>
+            <span class="badge" id="vocabBadge">0</span>
+          </button>
+          <button class="side-link" id="settingsBtn">
+            <svg><use href="#i-settings"/></svg>
+            <span>设置</span>
+          </button>
+          <button class="side-link" id="themeBtn">
+            <svg><use href="#i-moon"/></svg>
+            <span id="themeLabel">夜间模式</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main" id="main">
+        <div class="custom-bg" id="customBg" aria-hidden="true"></div>
+        <header class="reader-bar">
+          <button class="icon-btn" id="sidebarToggle" title="收起/展开书架" aria-label="收起或展开书架">
+            <svg><use href="#i-menu"/></svg>
+          </button>
+          <div class="reader-meta">
+            <div class="reader-title" id="readerTitle">InkRead</div>
+            <div class="reader-sub" id="readerSub">选中文字，即得释义</div>
+          </div>
+          <div class="reader-tools" id="readerTools">
+            <div class="tool-group chapter-tools">
+              <button class="ghost-btn" id="prevBtn" title="上一页" aria-label="上一页"><svg><use href="#i-chevron-left"/></svg></button>
+              <select id="chapterSelect" class="chapter-select" aria-label="选择章节"></select>
+              <button class="ghost-btn" id="nextBtn" title="下一页" aria-label="下一页"><svg><use href="#i-chevron-right"/></svg></button>
+            </div>
+            <span class="tool-divider"></span>
+            <div class="tool-group font-tools">
+              <button class="ghost-btn font-btn" id="fontDown" title="缩小字号">A−</button>
+              <button class="ghost-btn font-btn" id="fontUp" title="放大字号">A+</button>
+            </div>
+            <button class="icon-btn" id="modeToggle" title="切换为滚动模式" aria-label="切换阅读模式">
+              <svg><use href="#i-scroll"/></svg>
+            </button>
+            <button class="icon-btn" id="quickSettings" title="阅读设置" aria-label="阅读设置">
+              <span class="aa-icon">Aa</span>
+            </button>
+          </div>
+        </header>
+
+        <section class="empty-state" id="emptyState">
+          <div class="empty-inner">
+            <div class="empty-seal"><svg><use href="#i-logo"/></svg></div>
+            <div class="empty-eyebrow">INKREAD · POWERED BY DEEPSEEK</div>
+            <h1>在文字里，<br>遇见每一个词。</h1>
+            <p class="empty-copy">导入小说，选中任意单词或句子，<br>让 AI 在阅读的间隙为你停留、解释。</p>
+            <button class="welcome-import" id="welcomeImport">
+              <svg><use href="#i-plus"/></svg>
+              导入第一本书
+            </button>
+            <div class="format-chips">
+              <span>EPUB</span><span>TXT</span><span>DOCX</span><span>PPTX</span><span>PDF</span><span>MD</span>
+            </div>
+            <p class="empty-hint">也可以把文件直接拖进窗口 · 支持日文与英文选词</p>
+          </div>
+          <div class="empty-quote">词<br>有<br>尽<br>而<br>意<br>无<br>穷</div>
+        </section>
+
+        <div class="reader-scroll hidden" id="readerScroll">
+          <div class="reader-viewport" id="readerViewport">
+            <div class="page-clip" id="pageClip">
+              <article class="reader" id="reader"></article>
+            </div>
+          </div>
+          <nav class="chapter-nav" id="chapterNav">
+            <button class="nav-btn" id="prevChapterBtn"><svg><use href="#i-chevron-left"/></svg><span>上一章</span></button>
+            <div class="nav-progress"><span id="chapterIndicator">1 / 1</span><div class="progress-line"><i id="progressLine"></i></div></div>
+            <button class="nav-btn" id="nextChapterBtn"><span>下一章</span><svg><use href="#i-chevron-right"/></svg></button>
+          </nav>
+          <div class="reader-end-space"></div>
+        </div>
+
+        <footer class="page-bar hidden" id="pageBar">
+          <div class="page-bar-side">
+            <span class="page-chapter" id="pageChapterLabel">第一章</span>
+          </div>
+          <div class="page-bar-center">
+            <button class="page-arrow" id="pagePrevBtn" title="上一页" aria-label="上一页"><svg><use href="#i-chevron-left"/></svg></button>
+            <span class="page-count"><b id="pageCurrent">1</b><i>/</i><span id="pageTotal">1</span></span>
+            <button class="page-arrow" id="pageNextBtn" title="下一页" aria-label="下一页"><svg><use href="#i-chevron-right"/></svg></button>
+          </div>
+          <div class="page-bar-side right">
+            <span class="page-shortcut" id="pageShortcutHint">← → 翻页</span>
+          </div>
+        </footer>
+
+        <div class="drop-overlay" id="dropOverlay">
+          <div class="drop-card">
+            <svg><use href="#i-download"/></svg>
+            <h2>松开即可导入</h2>
+            <p>支持 EPUB、TXT、DOCX、PPTX、PDF、HTML、MD</p>
+          </div>
+        </div>
+
+        <div class="import-banner hidden" id="importBanner">
+          <span class="spinner"></span>
+          <span id="importBannerText">正在解析…</span>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="popover hidden" id="popover" role="dialog" aria-label="翻译结果">
+    <div class="pop-arrow" id="popArrow"></div>
+    <div class="pop-top">
+      <div class="pop-heading">
+        <div class="pop-word" id="popWord"></div>
+        <div class="pop-reading" id="popReading"></div>
+      </div>
+      <div class="pop-top-actions">
+        <button class="pop-icon" data-pop="speak" title="朗读"><svg><use href="#i-speak"/></svg></button>
+        <button class="pop-icon" data-pop="copy" title="复制释义"><svg><use href="#i-copy"/></svg></button>
+        <button class="pop-icon" data-pop="close" title="关闭"><svg><use href="#i-close"/></svg></button>
+      </div>
+    </div>
+    <div class="pop-tags">
+      <span class="tag tag-lang" id="popLang"></span>
+      <span class="tag tag-pos hidden" id="popPos"></span>
+      <span class="tag tag-ai"><svg><use href="#i-spark"/></svg> DeepSeek</span>
+    </div>
+    <div class="pop-body" id="popBody"></div>
+    <div class="pop-footer" id="popFooter">
+      <span class="pop-hint" id="popHint">选中文字即可翻译</span>
+      <div class="pop-actions">
+        <button class="text-btn" data-pop="retry" id="popRetry">重译</button>
+        <button class="text-btn primary" data-pop="save" id="popSave"><svg><use href="#i-bookmark"/></svg>收藏</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="settingsOverlay">
+    <div class="modal settings-modal" role="dialog" aria-modal="true" aria-label="设置">
+      <header class="modal-head">
+        <div>
+          <div class="modal-eyebrow">PREFERENCES</div>
+          <h2>设置</h2>
+        </div>
+        <button class="icon-btn" id="closeSettings" aria-label="关闭设置"><svg><use href="#i-close"/></svg></button>
+      </header>
+      <div class="settings-layout">
+        <nav class="settings-tabs">
+          <button class="settings-tab active" data-tab="translate"><svg><use href="#i-key"/></svg>翻译服务</button>
+          <button class="settings-tab" data-tab="reading"><svg><use href="#i-book"/></svg>阅读体验</button>
+          <button class="settings-tab" data-tab="about"><svg><use href="#i-spark"/></svg>关于</button>
+        </nav>
+        <div class="settings-panels">
+          <section class="settings-panel active" data-panel="translate">
+            <div class="panel-title">DeepSeek 接口</div>
+            <div class="panel-desc">InkRead 只在你选中文字时调用接口。密钥仅保存在本机，不会上传到任何第三方。</div>
+
+            <div class="field">
+              <label for="setApiKey">API Key</label>
+              <div class="input-with-action">
+                <input id="setApiKey" type="password" placeholder="sk-..." autocomplete="off" spellcheck="false">
+                <button class="inline-btn" id="toggleKey" type="button">显示</button>
+              </div>
+              <div class="field-hint" id="keyHint">在 platform.deepseek.com 创建 API Key。留空则保持已保存的密钥不变。</div>
+            </div>
+
+            <div class="field-grid">
+              <div class="field">
+                <label for="setBaseUrl">Base URL</label>
+                <input id="setBaseUrl" type="text" spellcheck="false" placeholder="https://api.deepseek.com">
+              </div>
+              <div class="field">
+                <label for="setModel">模型</label>
+                <input id="setModel" type="text" list="modelOptions" spellcheck="false" placeholder="deepseek-chat">
+                <datalist id="modelOptions">
+                  <option value="deepseek-chat">deepseek-chat · 推荐</option>
+                  <option value="deepseek-reasoner">deepseek-reasoner</option>
+                </datalist>
+              </div>
+            </div>
+
+            <div class="field-grid">
+              <div class="field">
+                <label for="setSourceLang">识别语言</label>
+                <select id="setSourceLang">
+                  <option value="auto">自动检测</option>
+                  <option value="English">英语</option>
+                  <option value="Japanese">日语</option>
+                  <option value="Chinese">中文</option>
+                  <option value="Korean">韩语</option>
+                  <option value="French">法语</option>
+                  <option value="German">德语</option>
+                  <option value="Spanish">西班牙语</option>
+                  <option value="Russian">俄语</option>
+                  <option value="custom">自定义…</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="setTargetLang">翻译为</label>
+                <input id="setTargetLang" type="text" placeholder="简体中文">
+              </div>
+            </div>
+            <div class="field hidden" id="customSourceRow">
+              <label for="setCustomSource">自定义源语言</label>
+              <input id="setCustomSource" type="text" placeholder="例如：意大利语、文言文、粤语">
+            </div>
+
+            <div class="field">
+              <label>触发方式</label>
+              <div class="segmented" id="triggerSegmented">
+                <label><input type="radio" name="triggerMode" value="select"><span>选中即译</span></label>
+                <label><input type="radio" name="triggerMode" value="dblclick"><span>双击单词</span></label>
+              </div>
+              <div class="field-hint">选中后自动翻译；双击模式适合避免误触。任何时候都可以按 Alt + T 翻译当前选中内容。</div>
+            </div>
+
+            <div class="switch-row">
+              <div><b>选中后自动翻译</b><span>关闭后，需要点击“翻译”按钮</span></div>
+              <label class="switch"><input type="checkbox" id="setAutoTranslate"><i></i></label>
+            </div>
+            <div class="switch-row">
+              <div><b>携带上下文</b><span>把选中词所在的句子一起发送，释义更准确</span></div>
+              <label class="switch"><input type="checkbox" id="setSendContext"><i></i></label>
+            </div>
+
+            <div class="test-row">
+              <button class="outline-btn" id="testBtn"><svg><use href="#i-key"/></svg>测试连接</button>
+              <span class="test-status" id="testStatus"></span>
+            </div>
+          </section>
+
+          <section class="settings-panel" data-panel="reading">
+            <div class="panel-title">阅读体验</div>
+            <div class="panel-desc">调成你习惯的样子，让注意力留在文字上。</div>
+
+            <div class="field">
+              <label>主题</label>
+              <div class="theme-options" id="themeOptions">
+                <button class="theme-card" data-theme-value="paper"><span class="theme-swatch swatch-paper"></span><b>纸张</b><small>温暖米白</small></button>
+                <button class="theme-card" data-theme-value="green"><span class="theme-swatch swatch-green"></span><b>护眼</b><small>柔和豆绿</small></button>
+                <button class="theme-card" data-theme-value="night"><span class="theme-swatch swatch-night"></span><b>夜读</b><small>低亮深黑</small></button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>阅读背景</label>
+              <div class="background-setting">
+                <div class="background-preview" id="backgroundPreview">
+                  <span class="background-placeholder" id="backgroundPlaceholder">默认主题背景</span>
+                </div>
+                <div class="background-meta">
+                  <div class="background-name" id="backgroundName">未选择图片</div>
+                  <div class="background-actions">
+                    <button class="outline-btn small" id="pickBackgroundBtn" type="button"><svg><use href="#i-image"/></svg>选择图片</button>
+                    <button class="text-btn" id="clearBackgroundBtn" type="button" disabled>移除</button>
+                  </div>
+                </div>
+              </div>
+              <div class="field range-field background-opacity-row" id="backgroundOpacityRow">
+                <label for="setBackgroundOpacity">背景浓度 <output id="backgroundOpacityValue">25%</output></label>
+                <input id="setBackgroundOpacity" type="range" min="0" max="90" step="5">
+              </div>
+              <div class="field-hint">图片保存在本机。数值越高图片越明显，建议 15%–35%，避免影响文字阅读。</div>
+            </div>
+
+            <div class="field">
+              <label>阅读方式</label>
+              <div class="segmented" id="modeSegmented">
+                <label><input type="radio" name="readMode" value="paged"><span>翻页 · 像书一样</span></label>
+                <label><input type="radio" name="readMode" value="scroll"><span>滚动 · 一直向下</span></label>
+              </div>
+              <div class="field-hint">翻页模式按整页排版，可用快捷键或滚轮翻页；滚动模式像网页一样持续向下阅读。</div>
+            </div>
+
+            <div class="field-grid">
+              <div class="field">
+                <label for="setFontFamily">正文字体</label>
+                <select id="setFontFamily">
+                  <option value="serif">宋体 · 衬线</option>
+                  <option value="kai">楷体 · 手写感</option>
+                  <option value="sans">黑体 · 清晰</option>
+                </select>
+              </div>
+              <div class="field range-field">
+                <label for="setFontSize">字号 <output id="fontSizeValue">18</output></label>
+                <input id="setFontSize" type="range" min="15" max="28" step="1">
+              </div>
+            </div>
+            <div class="field-grid">
+              <div class="field range-field">
+                <label for="setLineHeight">行距 <output id="lineHeightValue">1.9</output></label>
+                <input id="setLineHeight" type="range" min="1.5" max="2.5" step="0.1">
+              </div>
+              <div class="field range-field">
+                <label for="setContentWidth">版心宽度 <output id="contentWidthValue">720</output></label>
+                <input id="setContentWidth" type="range" min="560" max="920" step="20">
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-label-row">
+                <label>翻页快捷键</label>
+                <button class="mini-link" id="resetKeysBtn" type="button"><svg><use href="#i-reset"/></svg>恢复默认</button>
+              </div>
+              <div class="shortcut-grid">
+                <div class="shortcut-item">
+                  <span>上一页</span>
+                  <button class="key-capture" id="prevKeyBtn" type="button" title="点击后按下新的组合键">←</button>
+                </div>
+                <div class="shortcut-item">
+                  <span>下一页</span>
+                  <button class="key-capture" id="nextKeyBtn" type="button" title="点击后按下新的组合键">→</button>
+                </div>
+              </div>
+              <div class="field-hint">点击按键框后直接按下组合键，例如 Ctrl + Alt + ←。Esc 取消。滚动模式下快捷键按一屏滚动。</div>
+            </div>
+
+            <div class="switch-row">
+              <div><b>启动时继续上次阅读</b><span>自动打开最近一本书并回到上次位置</span></div>
+              <label class="switch"><input type="checkbox" id="setResumeLast"><i></i></label>
+            </div>
+
+            <div class="reading-preview" id="readingPreview">
+              <p>语言之间的距离，有时只隔着一层薄薄的窗纸。</p>
+              <span>阅读预览 · 18px</span>
+            </div>
+          </section>
+
+          <section class="settings-panel" data-panel="about">
+            <div class="about-mark"><svg><use href="#i-logo"/></svg></div>
+            <h3>InkRead</h3>
+            <p class="about-version" id="aboutVersion">版本 1.0.0</p>
+            <p class="about-copy">一个安静的桌面阅读器。导入小说，选中单词，由 DeepSeek 给出结合上下文的词典级解释。支持日语与英语，也可以自定义源语言。</p>
+
+            <div class="about-list">
+              <div class="about-row"><span>数据目录</span><b id="dataDirText">—</b></div>
+              <div class="about-row"><span>翻译缓存</span><b id="cacheCount">0 条</b></div>
+              <div class="about-row"><span>支持格式</span><b>EPUB / TXT / DOCX / PPTX / PDF / HTML / MD / RTF</b></div>
+            </div>
+
+            <div class="about-actions">
+              <button class="outline-btn" id="openDataBtn"><svg><use href="#i-folder"/></svg>打开数据目录</button>
+              <button class="outline-btn" id="clearCacheBtn"><svg><use href="#i-trash"/></svg>清空翻译缓存</button>
+              <button class="link-btn" id="deepseekLink">DeepSeek 开放平台 <svg><use href="#i-external"/></svg></button>
+            </div>
+
+            <p class="about-note">翻译内容由 DeepSeek 生成，仅供参考。你的小说与生词本只保存在本机。旧版 DOC / PPT 二进制格式请先另存为 DOCX / PPTX；扫描版 PDF 需先 OCR。</p>
+          </section>
+        </div>
+      </div>
+      <footer class="modal-foot">
+        <span class="foot-note">设置保存在本机</span>
+        <div class="foot-actions">
+          <button class="text-btn" id="cancelSettings">取消</button>
+          <button class="solid-btn" id="saveSettings">保存设置</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="vocabOverlay">
+    <div class="modal vocab-modal" role="dialog" aria-modal="true" aria-label="生词本">
+      <header class="modal-head">
+        <div>
+          <div class="modal-eyebrow">VOCABULARY</div>
+          <h2>生词本 <span class="title-count" id="vocabCountLabel">0</span></h2>
+        </div>
+        <div class="modal-head-actions">
+          <button class="outline-btn small" id="exportVocabBtn"><svg><use href="#i-download"/></svg>导出 CSV</button>
+          <button class="icon-btn" id="closeVocab" aria-label="关闭生词本"><svg><use href="#i-close"/></svg></button>
+        </div>
+      </header>
+      <div class="vocab-toolbar">
+        <label class="search-box vocab-search">
+          <svg><use href="#i-search"/></svg>
+          <input id="vocabSearch" type="search" placeholder="搜索生词、释义或书名…" autocomplete="off">
+        </label>
+      </div>
+      <div class="vocab-list" id="vocabList"></div>
+      <div class="vocab-empty" id="vocabEmpty">
+        <div class="vocab-empty-mark"><svg><use href="#i-bookmark"/></svg></div>
+        <h3>还没有收藏的生词</h3>
+        <p>选中单词翻译后，点击弹窗里的「收藏」，<br>它就会安静地待在这里。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="confirmOverlay">
+    <div class="modal confirm-modal" role="alertdialog" aria-modal="true">
+      <h3 id="confirmTitle">确认操作</h3>
+      <p id="confirmText"></p>
+      <div class="confirm-actions">
+        <button class="text-btn" id="confirmCancel">取消</button>
+        <button class="solid-btn danger" id="confirmOk">删除</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-host" id="toastHost"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

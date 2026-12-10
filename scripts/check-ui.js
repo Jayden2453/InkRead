@@ -1,0 +1,12 @@
+'use strict';
+const fs = require('fs');
+const html = fs.readFileSync('src/renderer/index.html', 'utf8');
+const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
+const duplicates = [...new Set(ids.filter((v, i) => ids.indexOf(v) !== i))];
+const js = fs.readFileSync('src/renderer/app.js', 'utf8');
+const used = [...js.matchAll(/\$\('#([A-Za-z0-9_-]+)'/g)].map((m) => m[1]);
+const missing = [...new Set(used.filter((id) => !ids.includes(id)))];
+const symbols = [...html.matchAll(/<symbol id="([^"]+)"/g)].map((m) => m[1]);
+const uses = [...html.matchAll(/href="#(i-[^"]+)"/g)].map((m) => m[1]);
+const missingSymbols = [...new Set(uses.filter((id) => !symbols.includes(id)))];
+console.log({ idCount: ids.length, duplicates, missingIds: missing, missingSymbols });
